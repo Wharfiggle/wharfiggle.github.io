@@ -1,12 +1,14 @@
 <html>
     <style>
-        body { background-color:rgb(0, 20, 0) }
-        h1, h2, h3 { color:rgb(200,255,200); letter-spacing:3rem; flex-wrap:nowrap; }
+        body { background-color:rgb(0, 10, 0); min-height:100%; margin:0; }
+        h1, h2, h3 { color:rgb(200,255,200); letter-spacing:2.5rem; flex-wrap:nowrap; }
         h1 { font-family:monospace; font-size:3rem; font-weight:bolder; margin:0 }
         a { display:flex; flex-wrap:nowrap; flex-shrink:0; white-space:nowrap; text-underline-offset:0.25rem; }
         a:link, a:visited { color:#00ff73; font-weight:bold; }
-        a:hover, a:active { color:#009643;}
-        .container { display:flex; flex:1; max-width:75rem; margin-inline:auto; flex-direction:column; padding-inline:1.5rem; height:auto; align-items:center; }
+        a:hover, a:active { color:#009643; }
+        .container { background-color:rgb(0,20,0); display:flex; flex:1; min-height:100%; max-width:75rem; margin-inline:auto; flex-direction:column; padding-inline:1.5rem; align-items:center; 
+        -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+        mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent); }
         .subcontainer { display:flex; box-sizing:border-box; min-width:0; width:100%; border:0.2rem solid rgba(200,255,200,0.5); border-radius:1.5rem; margin:1rem; padding:1.8rem; background-color:rgba(0,0,0,0.5) }
         #projectHolder { display:flex; flex-direction:row; align-items:center; }
         @media(max-width:800px) { #projectHolder { flex-direction:column; } }
@@ -16,11 +18,11 @@
         #gameWrapper { z-index:-1; position:absolute; inset:0; width:100%; height:auto; mask:url("./ScreenMask.png") 0 0 / 100% 100% no-repeat; mask-mode:luminance }
         #topBox { justify-content:space-between; overflow:hidden; }
         #links { display:flex; flex-direction:column; gap:1.5rem; font-size:large; width:fit-content; }
-        #nameBox { display:flex; min-width:4.5rem; flex-direction:column; padding-left:1.5rem; width:auto }
-        #nameHolder { display:flex; flex-direction:row; }
-        .name { opacity:1; transition:opacity 0.2s ease }
+        #nameBox { display:flex; flex:1; box-sizing:border-box; min-width:4.5rem; flex-direction:column; padding-left:1.5rem; width:auto; }
+        #nameHolder { display:flex; flex:1; box-sizing:border-box; flex-direction:row; }
+        .name { opacity:1; transition:opacity 0.2s ease; }
         .name.short { opacity:0.1 }
-        #projectLinks { display:flex; width:fit-content; min-width:fit-content; height:fit-content; flex-direction:column; gap:2rem; font-size:1.5rem; align-items:center; justify-content:center; padding:2rem }
+        #projectLinks { display:flex; width:fit-content; min-width:fit-content; height:fit-content; flex-direction:column; gap:2rem; font-size:1.5rem; align-items:center; justify-content:center; padding:2.5rem }
     </style>
     <body>
         <div class="container">
@@ -59,7 +61,7 @@
         {
             const r = longName.getBoundingClientRect();
             const p = longName.parentElement.getBoundingClientRect();
-            const outside = r.left < p.left || r.right > p.right || r.top < p.top || r.bottom > p.bottom;
+            const outside = r.right > p.right;
             for(const e of nameElements)
             {
                 e.classList.toggle("short", outside);
