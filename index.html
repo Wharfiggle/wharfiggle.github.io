@@ -1,45 +1,48 @@
 <html>
     <style>
         body { background-color:rgb(0, 20, 0) }
-        h1, h2, h3 { color:rgb(200,255,200) }
+        h1, h2, h3 { color:rgb(200,255,200); letter-spacing:3rem; flex-wrap:nowrap; }
         h1 { font-family:monospace; font-size:3rem; font-weight:bolder; margin:0 }
+        a { display:flex; flex-wrap:nowrap; flex-shrink:0; white-space:nowrap; text-underline-offset:0.25rem; }
         a:link, a:visited { color:#00ff73; font-weight:bold; }
         a:hover, a:active { color:#009643;}
-        #container { max-width:75rem; margin-inline:auto; padding-inline:1.5rem; height:auto; }
-        #subcontainer { display:inline-block; border:0.2rem solid rgba(200,255,200,0.5); border-radius:1.5rem; margin:1rem; padding:1.8rem; background-color:rgba(0,0,0,0.5) }
+        .container { display:flex; flex:1; max-width:75rem; margin-inline:auto; flex-direction:column; padding-inline:1.5rem; height:auto; align-items:center; }
+        .subcontainer { display:flex; box-sizing:border-box; min-width:0; width:100%; border:0.2rem solid rgba(200,255,200,0.5); border-radius:1.5rem; margin:1rem; padding:1.8rem; background-color:rgba(0,0,0,0.5) }
+        #projectHolder { display:flex; flex-direction:row; align-items:center; }
+        @media(max-width:800px) { #projectHolder { flex-direction:column; } }
+        #monitorHolder { display:flex; position:relative; min-height:10rem; max-height:50rem; min-width:10rem; max-width:50rem; }
         #game { border:none; position: absolute; top:19%; left:42%; width: 46.5%; height: 52.5%; transform: skewY(-10deg) }
+        #monitor { width:100%; height:auto }
         #gameWrapper { z-index:-1; position:absolute; inset:0; width:100%; height:auto; mask:url("./ScreenMask.png") 0 0 / 100% 100% no-repeat; mask-mode:luminance }
-        .name.wide { display: inline; }
-        .name.small { display: none; }
-        @media (max-width: 900px)
-        {
-            .name.wide { display: none; }
-            .name.small { display: inline; }
-        }
+        #topBox { justify-content:space-between; overflow:hidden; }
+        #links { display:flex; flex-direction:column; gap:1.5rem; font-size:large; width:fit-content; }
+        #nameBox { display:flex; min-width:4.5rem; flex-direction:column; padding-left:1.5rem; width:auto }
+        #nameHolder { display:flex; flex-direction:row; }
+        .name { opacity:1; transition:opacity 0.2s ease }
+        .name.short { opacity:0.1 }
+        #projectLinks { display:flex; width:fit-content; min-width:fit-content; height:fit-content; flex-direction:column; gap:2rem; font-size:1.5rem; align-items:center; justify-content:center; padding:2rem }
     </style>
     <body>
-        <div id="container">
-            <div id="subcontainer" style="display:flex; justify-content:space-between;">
-                <div style="display:flex; flex-direction:column; padding-left:20px">
-                    <h1 class="name wide">E L I J A H</h1>
-                    <h1 class="name wide">S O U T H M A N</h1>
-                    <h1 class="name small">E</h1>
-                    <h1 class="name small">S</h1>
+        <div class="container">
+            <div class="subcontainer" id="topBox">
+                <div id="nameBox">
+                    <div id="nameHolder"><h1>E</h1><h1 class="name">LIJAH</h1></div>
+                    <div id="nameHolder"><h1>S</h1><h1 class="name" id="longName">OUTHMAN</h1></div>
                 </div>
-                <div style="display:flex; flex-direction:column; gap:20px; font-size:larger">
+                <div id="links">
                     <a href="mailto:elijahsouthman@gmail.com">elijahsouthman@gmail.com</a>
                     <a href="https://github.com/Wharfiggle">github.com/ wharfiggle</a>
                     <a href="https://www.linkedin.com/in/elijahsouthman">linkedin.com/ elijahsouthman</a>
                 </div>
             </div>
-            <div style="position:relative">
-                <img style="width:100%; height:auto" src="./Monitor.png">
-                <div id="gameWrapper">
-                    <iframe id="game" src="Nucleus/index.html?showScore=false"></iframe>
+            <div id="projectHolder">
+                <div id="monitorHolder">
+                    <img id="monitor" draggable="false" oncontextmenu="return false;" src="./Monitor.png">
+                    <div id="gameWrapper">
+                        <iframe id="game" src="Nucleus/index.html?showScore=false"></iframe>
+                    </div>
                 </div>
-            </div>
-            <div style="display:flex; justify-content:center;">
-                <div id="subcontainer" style="display:flex; flex-direction:column; gap:2rem; font-size:1.5rem; align-items:center; padding:2.5rem">
+                <div class="subcontainer" id="projectLinks">
                     <a href="Nucleus">Nucleus</a>
                     <a href="Nucleus/indexold.html">Ball Defender</a>
                     <a href="threejstest/index.html">Three.js test</a>
@@ -48,4 +51,23 @@
             </div>
         </div>
     </body>
+    <script>
+        const nameElements = document.querySelectorAll(".name");
+        const longName = document.querySelector("#longName");
+
+        function checkBounds()
+        {
+            const r = longName.getBoundingClientRect();
+            const p = longName.parentElement.getBoundingClientRect();
+            const outside = r.left < p.left || r.right > p.right || r.top < p.top || r.bottom > p.bottom;
+            for(const e of nameElements)
+            {
+                e.classList.toggle("short", outside);
+            }
+        }
+
+        window.addEventListener("resize", checkBounds);
+
+        checkBounds();
+    </script>
 </html>
